@@ -2,7 +2,7 @@
 
 > マウス位置に応じてカードが 3D で傾き、表面のホログラム反射（conic gradient）と光帯（linear gradient）が滑らかに移動する。架空のソロデザインスタジオ **Studio HALO** の作品キュレーションサイトとして組み込んだ実用デモ。
 
-**Live demo**: `./index.html`
+**Live demo**: https://torifo.github.io/animation-tilt-card/
 
 ## 概要
 
