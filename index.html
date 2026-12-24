@@ -4,7 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D ティルトカード — Animation Studies</title>
-  <meta name="description" content="マウス位置に応じてカードが 3D で傾き、表面のホログラム反射が滑らかに移動する。架空デザインスタジオ Studio HALO の作品キュレーションサイトとして 6 枚のカードで実用例を提示。" />
+  <meta name="description" content="カーソルや指の位置に応じてカードが 3D で傾き、表面のホログラム反射が滑らかに移動する。架空デザインスタジオ Studio HALO の作品キュレーションサイトとして 6 枚のカードで実用例を提示。" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="canonical" href="https://torifo.github.io/animation-tilt-card/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 24 24'><path fill='%23f4f3ee' d='M-3-3h24v24H-3z'/><path stroke='%230a0a0a' stroke-width='3' stroke-dasharray='3 2' d='M0 1.5h18M0 6.5h18M0 11.5h18M0 16.5h18'/><path fill='%23ff2d55' d='M9 14h5v5h-5z'/></svg>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="3D ティルトカード — Animation Studies" />
+  <meta property="og:description" content="カーソルや指の位置に応じてカードが 3D で傾き、表面のホログラム反射が滑らかに移動する。架空デザインスタジオ Studio HALO の作品キュレーションサイトとして 6 枚のカードで実用例を提示。" />
+  <meta property="og:url" content="https://torifo.github.io/animation-tilt-card/" />
+  <meta property="og:image" content="https://torifo.github.io/animation-tilt-card/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="3D ティルトカード — Animation Studies" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,25 +24,33 @@
 </head>
 <body>
 
+<a class="skip" href="#main">本文へ</a>
 <header class="site">
-  <a class="back" href="../">
-    <span class="arrow">←</span>
-    <span>ANIMATION · INDEX</span>
-  </a>
+  <button class="back" type="button" popovertarget="anim-index">
+    <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-dasharray="3 2" d="M0 1.5h18M0 6.5h18M0 11.5h18M0 16.5h18"/><path class="here" d="M9 14h5v5h-5z"/></svg>
+    <span><span class="wide">ANIMATION · </span>INDEX</span>
+  </button>
   <span class="cell-marker">TILT CARD</span>
+  <nav id="anim-index" class="anim-index" popover aria-label="16 の習作">
+    <div class="use" aria-hidden="true"><span></span><span>はじまり</span><span>スクロール</span><span>ホバー</span><span>切り替え</span></div>
+    <div class="row"><b>幾何学</b><ul><li><a href="https://torifo.github.io/animation-grid-reveal/">グリッドリビール</a></li><li><a href="https://torifo.github.io/animation-line-draw/">ライン描画</a></li><li><a href="https://torifo.github.io/animation-rect-ripple/">矩形リップル</a></li><li><a href="https://torifo.github.io/animation-iris-shutter/">アイリス遷移</a></li></ul></div>
+    <div class="row"><b>流体</b><ul><li><a href="https://torifo.github.io/animation-blob-morph/">ブロブ変形</a></li><li><a href="https://torifo.github.io/animation-wave-parallax/">波のパララックス</a></li><li><a href="https://torifo.github.io/animation-liquid-cursor/">液体カーソル</a></li><li><a href="https://torifo.github.io/animation-fluid-mask/">流体マスク</a></li></ul></div>
+    <div class="row"><b>文字</b><ul><li><a href="https://torifo.github.io/animation-letter-split/">文字の組み上げ</a></li><li><a href="https://torifo.github.io/animation-scroll-type/">拡縮タイポ</a></li><li><a href="https://torifo.github.io/animation-text-shuffle/">文字シャッフル</a></li><li><a href="https://torifo.github.io/animation-page-swipe/">頁名スワイプ</a></li></ul></div>
+    <div class="row"><b>立体</b><ul><li><a href="https://torifo.github.io/animation-card-rotate/">カード回転</a></li><li><a href="https://torifo.github.io/animation-layered-parallax/">重なる層</a></li><li><a href="https://torifo.github.io/animation-tilt-card/" aria-current="page">ティルト</a></li><li><a href="https://torifo.github.io/animation-camera-dive/">カメラ遷移</a></li></ul></div>
+  </nav>
 </header>
 
-<main>
+<main id="main">
 
   <!-- ─── intro ─── -->
   <section class="intro">
     <span class="kicker">STUDIO HALO · works</span>
     <h1>The objects<br/>before<br/><em>the brief.</em></h1>
-    <p class="lead">マウス位置に応じてカードが 3D で傾き、表面のホログラム反射が滑らかに移動する。架空のソロデザインスタジオ <strong>Studio HALO</strong> の作品キュレーションサイトとして組み込んだ実用デモ。タッチデバイスではティルトを無効にし、静的なカード一覧として動作する。</p>
+    <p class="lead">カーソルを<wbr>載せるか<wbr>指で<wbr>横になぞると、触れた<wbr>側へ<wbr>カードが 3D で<wbr>傾き、表面の<wbr>ホログラムと<wbr>光の<wbr>帯が<wbr>流れる。離せば<wbr>元の<wbr>向きへ<wbr>戻る。架空の<wbr>ソロデザインスタジオ <strong>Studio HALO</strong> の<wbr>作品<span>キュレーションサイト</span>として<wbr>組み<wbr>込んだ<wbr>実用デモ。</p>
   </section>
 
   <!-- ─── The Reusable Component（tilt cards grid） ─── -->
-  <section class="halo" data-tilt-root>
+  <section class="halo">
 
     <!-- studio info strip -->
     <header class="hl-masthead">
@@ -39,7 +59,7 @@
           <i class="hm-ring"></i>
           <i class="hm-core"></i>
         </span>
-        <span class="hl-name">Studio HALO</span>
+        <h2 class="hl-name">Studio HALO</h2>
         <span class="hl-sub">graphic design · Tokyo / Berlin</span>
       </div>
       <ul class="hl-meta">
@@ -52,17 +72,19 @@
     <div class="hl-grid">
 
       <!-- 01 TIDE -->
-      <article class="tilt-card tc--tide" data-tilt>
+      <article class="tilt-card tc--tide" data-tilt tabindex="0" aria-labelledby="work-03">
         <div class="tc-inner">
           <div class="tc-vis tc-vis--tide" aria-hidden="true">
             <div class="v-wave wave-1"></div>
             <div class="v-wave wave-2"></div>
             <div class="v-wave wave-3"></div>
             <div class="v-mark">TIDE</div>
+            <div class="tc-gloss"></div>
+            <div class="tc-shine"></div>
           </div>
           <div class="tc-meta">
             <span class="tc-no">WORK · 03</span>
-            <h3 class="tc-title">Tide<br/><em>identity</em></h3>
+            <h3 class="tc-title" id="work-03">Tide <em>identity</em></h3>
             <dl class="tc-spec">
               <dt>CLIENT</dt><dd>Atelier Nordstrand</dd>
               <dt>YEAR</dt><dd>2024</dd>
@@ -70,13 +92,11 @@
             </dl>
           </div>
           <span class="tc-edition">EDITION · 03 / 24</span>
-          <div class="tc-gloss" data-tilt-gloss aria-hidden="true"></div>
-          <div class="tc-shine" data-tilt-shine aria-hidden="true"></div>
         </div>
       </article>
 
       <!-- 02 Apex Motion -->
-      <article class="tilt-card tc--apex" data-tilt>
+      <article class="tilt-card tc--apex" data-tilt tabindex="0" aria-labelledby="work-09">
         <div class="tc-inner">
           <div class="tc-vis tc-vis--apex" aria-hidden="true">
             <div class="v-mesh"></div>
@@ -84,10 +104,12 @@
             <div class="v-streak"></div>
             <div class="v-mark">APEX</div>
             <div class="v-mark-sub">/ MOTION 09</div>
+            <div class="tc-gloss"></div>
+            <div class="tc-shine"></div>
           </div>
           <div class="tc-meta">
             <span class="tc-no">WORK · 09</span>
-            <h3 class="tc-title">Apex<br/><em>title sequence</em></h3>
+            <h3 class="tc-title" id="work-09">Apex <em>title sequence</em></h3>
             <dl class="tc-spec">
               <dt>CLIENT</dt><dd>Apex Records</dd>
               <dt>YEAR</dt><dd>2025</dd>
@@ -95,23 +117,23 @@
             </dl>
           </div>
           <span class="tc-edition">EDITION · 09 / 24</span>
-          <div class="tc-gloss" data-tilt-gloss aria-hidden="true"></div>
-          <div class="tc-shine" data-tilt-shine aria-hidden="true"></div>
         </div>
       </article>
 
       <!-- 03 Field Notes -->
-      <article class="tilt-card tc--field" data-tilt>
+      <article class="tilt-card tc--field" data-tilt tabindex="0" aria-labelledby="work-12">
         <div class="tc-inner">
           <div class="tc-vis tc-vis--field" aria-hidden="true">
             <div class="v-paper"></div>
             <div class="v-botanic"></div>
             <div class="v-stamp">VOL · IV</div>
             <div class="v-mark">Field<br/>Notes</div>
+            <div class="tc-gloss"></div>
+            <div class="tc-shine"></div>
           </div>
           <div class="tc-meta">
             <span class="tc-no">WORK · 12</span>
-            <h3 class="tc-title">Field<br/><em>Notes</em></h3>
+            <h3 class="tc-title" id="work-12">Field <em>Notes</em></h3>
             <dl class="tc-spec">
               <dt>CLIENT</dt><dd>Hardback Press</dd>
               <dt>YEAR</dt><dd>2023</dd>
@@ -119,23 +141,23 @@
             </dl>
           </div>
           <span class="tc-edition">EDITION · 12 / 24</span>
-          <div class="tc-gloss" data-tilt-gloss aria-hidden="true"></div>
-          <div class="tc-shine" data-tilt-shine aria-hidden="true"></div>
         </div>
       </article>
 
       <!-- 04 House of Mist -->
-      <article class="tilt-card tc--mist" data-tilt>
+      <article class="tilt-card tc--mist" data-tilt tabindex="0" aria-labelledby="work-16">
         <div class="tc-inner">
           <div class="tc-vis tc-vis--mist" aria-hidden="true">
             <div class="v-fog"></div>
-            <div class="v-calli">⌒</div>
+            <div class="v-calli"></div>
             <div class="v-mark">House of Mist</div>
             <div class="v-mark-sub">— a quiet kitchen</div>
+            <div class="tc-gloss"></div>
+            <div class="tc-shine"></div>
           </div>
           <div class="tc-meta">
             <span class="tc-no">WORK · 16</span>
-            <h3 class="tc-title">House of<br/><em>Mist</em></h3>
+            <h3 class="tc-title" id="work-16">House of <em>Mist</em></h3>
             <dl class="tc-spec">
               <dt>CLIENT</dt><dd>Mist Group</dd>
               <dt>YEAR</dt><dd>2023</dd>
@@ -143,13 +165,11 @@
             </dl>
           </div>
           <span class="tc-edition">EDITION · 16 / 24</span>
-          <div class="tc-gloss" data-tilt-gloss aria-hidden="true"></div>
-          <div class="tc-shine" data-tilt-shine aria-hidden="true"></div>
         </div>
       </article>
 
       <!-- 05 Quarterly 03 -->
-      <article class="tilt-card tc--quarterly" data-tilt>
+      <article class="tilt-card tc--quarterly" data-tilt tabindex="0" aria-labelledby="work-21">
         <div class="tc-inner">
           <div class="tc-vis tc-vis--quarterly" aria-hidden="true">
             <div class="v-q-bg"></div>
@@ -157,10 +177,12 @@
             <div class="v-mark">QTR<br/>03</div>
             <div class="v-mark-sub">SPRING / 2025</div>
             <div class="v-stamp">ISSUE 03</div>
+            <div class="tc-gloss"></div>
+            <div class="tc-shine"></div>
           </div>
           <div class="tc-meta">
             <span class="tc-no">WORK · 21</span>
-            <h3 class="tc-title">Quarterly<br/><em>03</em></h3>
+            <h3 class="tc-title" id="work-21">Quarterly&nbsp;<em>03</em></h3>
             <dl class="tc-spec">
               <dt>CLIENT</dt><dd>Editorial Mag</dd>
               <dt>YEAR</dt><dd>2025</dd>
@@ -168,25 +190,21 @@
             </dl>
           </div>
           <span class="tc-edition">EDITION · 21 / 24</span>
-          <div class="tc-gloss" data-tilt-gloss aria-hidden="true"></div>
-          <div class="tc-shine" data-tilt-shine aria-hidden="true"></div>
         </div>
       </article>
 
       <!-- 06 Strata Sound -->
-      <article class="tilt-card tc--strata" data-tilt>
+      <article class="tilt-card tc--strata" data-tilt tabindex="0" aria-labelledby="work-23">
         <div class="tc-inner">
           <div class="tc-vis tc-vis--strata" aria-hidden="true">
-            <div class="v-st-1"></div>
-            <div class="v-st-2"></div>
-            <div class="v-st-3"></div>
-            <div class="v-st-4"></div>
             <div class="v-mark">strata</div>
             <div class="v-mark-sub">sound · vol.02</div>
+            <div class="tc-gloss"></div>
+            <div class="tc-shine"></div>
           </div>
           <div class="tc-meta">
             <span class="tc-no">WORK · 23</span>
-            <h3 class="tc-title">Strata<br/><em>Sound</em></h3>
+            <h3 class="tc-title" id="work-23">Strata <em>Sound</em></h3>
             <dl class="tc-spec">
               <dt>CLIENT</dt><dd>Strata Records</dd>
               <dt>YEAR</dt><dd>2024</dd>
@@ -194,73 +212,72 @@
             </dl>
           </div>
           <span class="tc-edition">EDITION · 23 / 24</span>
-          <div class="tc-gloss" data-tilt-gloss aria-hidden="true"></div>
-          <div class="tc-shine" data-tilt-shine aria-hidden="true"></div>
         </div>
       </article>
 
     </div>
 
     <!-- 連絡先・受賞・クライアント帯 -->
-    <footer class="hl-foot">
+    <div class="hl-foot">
       <div class="hl-foot-block">
-        <h4>CLIENTS</h4>
-        <p>Atelier Nordstrand · Apex Records · Hardback Press · Mist Group · Editorial Mag · Strata Records · NORM Books · Sundial Coffee · 五月の家 · Pith Magazine · Northbeach Hotel · Maru Studio · Quartz Foundry · Vermouth Society</p>
+        <h3>CLIENTS</h3>
+        <p>Atelier Nordstrand · Apex Records · Hardback Press · Mist Group · Editorial Mag · Strata Records · NORM Books · Sundial Coffee · 五月の<wbr>家 · Pith Magazine · Northbeach Hotel · Maru Studio · Quartz Foundry · Vermouth Society</p>
       </div>
       <div class="hl-foot-block hl-foot-block--narrow">
-        <h4>AWARDS</h4>
+        <h3>AWARDS</h3>
         <ul>
-          <li>D&amp;AD Wood Pencil — 2024</li>
-          <li>Tokyo TDC — 2024</li>
-          <li>Brand New 50 — 2023</li>
+          <li>Paper Field Award, Wood — 2024</li>
+          <li>Katachi Type Annual — 2024</li>
+          <li>Mark Review 50 — 2023</li>
           <li>Type Directors Club — 2025</li>
         </ul>
       </div>
       <div class="hl-foot-block hl-foot-block--narrow">
-        <h4>CONTACT</h4>
+        <h3>CONTACT</h3>
         <p>hello@studio-halo.example<br/>+81 3 XXXX XXXX<br/>東京 / Berlin</p>
-        <button class="cta cta--solid" type="button">INQUIRE <span class="cta-arrow">→</span></button>
+        <button class="cta" type="button" data-tilt data-tilt-max="24" data-tilt-perspective="260">INQUIRE<span class="cta-arrow" aria-hidden="true">→</span><span class="tc-shine" aria-hidden="true"></span></button>
       </div>
-    </footer>
+    </div>
 
   </section>
 
   <!-- ─── Usage notes ─── -->
   <section class="notes">
     <div class="shou"><h2>使い方</h2><span class="no">— USAGE</span></div>
-    <p class="frame">↑ 想定：ポートフォリオ／コレクション／プロダクトカタログ／ローンチ予定リスト。カード型 UI に <strong>奥行きと光沢</strong>を与えるだけで、平面が「現物」のように見えてくる。マウス・タッチでない情報伝達手段としても効く。</p>
+    <p class="frame">↑ 想定：ポートフォリオ／<wbr>コレクション／<wbr>プロダクトカタログ／<wbr>ローンチ予定リスト。カード型 UI に<strong>奥行きと<wbr>光沢</strong>を<wbr>与えるだけで、平面が<wbr>「現物」のように<wbr>見えてくる。カーソルでも<wbr>指でも、同じ<wbr>手応えで<wbr>傾く。</p>
 
     <div class="notes-grid">
       <div class="note">
         <span class="note-no">01</span>
         <h3>2 ファイルをコピー</h3>
-        <p><code>style.css</code> の <code>/* ─── COMPONENT ─── */</code> ブロックと、<code>script.js</code> の IIFE 全体を移植先へ。外部依存ゼロ。</p>
+        <p><code>style.css</code> の <code>COMPONENT</code> から <code>END&nbsp;COMPONENT</code> までと、<code>script.js</code> の IIFE 全体を<wbr>移植先へ。外部依存ゼロ。</p>
       </div>
       <div class="note">
         <span class="note-no">02</span>
         <h3>data-tilt で宣言</h3>
-        <p>各カードに <code>data-tilt</code> を付けるだけで自動初期化。<code>data-tilt-max</code>（最大傾き°、既定 14）、<code>data-tilt-perspective</code>（既定 900）、<code>data-tilt-scale</code>（hover 時の拡大、既定 1.04）でリズム調整。</p>
+        <p>各カードに <code>data-tilt</code> を<wbr>付けるだけで<wbr>自動初期化。<code>data-tilt-max</code>（最大傾き°、既定 14）、<code>data-tilt-perspective</code>（既定 900）、<code>data-tilt-scale</code>（触れている<wbr>間の<wbr>拡大、既定 1.04）で<wbr>リズム調整。上の INQUIRE のように、ボタンにも<wbr>付けられる。</p>
       </div>
       <div class="note">
         <span class="note-no">03</span>
         <h3>ホログラム層を 2 枚</h3>
-        <p>カード内に <code>[data-tilt-gloss]</code>（conic-gradient のホログラム）と <code>[data-tilt-shine]</code>（光帯）を入れると、傾きに応じて background-position が移動して光が動く。</p>
+        <p>絵の<wbr>中に <code>.tc-gloss</code>（conic-gradient の<wbr>ホログラム）と <code>.tc-shine</code>（光帯）を<wbr>入れると、傾きに<wbr>合わせて<wbr>光が<wbr>流れる。どちらも <code>translate</code> で<wbr>動かすだけなので、描き直しが<wbr>起きない。</p>
       </div>
     </div>
 
     <h3 class="sub-h">カスタマイズ可能な属性</h3>
     <div class="vars">
-      <div class="var"><code>data-tilt-max</code><span>最大傾き角（°）</span><em>14</em></div>
-      <div class="var"><code>data-tilt-perspective</code><span>奥行き（px）</span><em>900</em></div>
-      <div class="var"><code>data-tilt-scale</code><span>hover 時のスケール倍率</span><em>1.04</em></div>
-      <div class="var"><code>data-tilt-ease</code><span>追従の ease 係数（大きいほどスナップ）</span><em>0.14</em></div>
+      <div class="var"><code>data-tilt-max</code><span>最大傾き<wbr>角（°）</span><em>14</em></div>
+      <div class="var"><code>data-tilt-perspective</code><span>奥行き<wbr>（px）</span><em>900</em></div>
+      <div class="var"><code>data-tilt-scale</code><span>触れている<wbr>間の<wbr>スケール倍率</span><em>1.04</em></div>
+      <div class="var"><code>data-tilt-ease</code><span>追従の ease 係数（大きいほど<wbr>スナップ）</span><em>0.14</em></div>
     </div>
 
     <h3 class="sub-h">アクセシビリティ</h3>
     <ul class="a11y">
-      <li><code>prefers-reduced-motion: reduce</code> 時はティルトを無効化し、静的なカードとして表示。</li>
-      <li><code>pointer: coarse</code>（タッチ端末）でもティルトを無効化し、誤動作を避ける。</li>
-      <li>装飾ビジュアル要素は <code>aria-hidden</code>。本文（タイトル / dl）は通常のセマンティクス。</li>
+      <li>指では<wbr>横になぞると<wbr>傾き、離すと<wbr>戻る。軽く<wbr>押すと 1&nbsp;度揺れる。<code>touch-action:&nbsp;pan-y&nbsp;pinch-zoom</code> で、縦の<wbr>スクロールと<wbr>拡大は<wbr>妨げない。</li>
+      <li>Tab で<wbr>カードを<wbr>選ぶと 1&nbsp;度揺れ、←&nbsp;→ で<wbr>左右へ<wbr>傾き、Enter・<wbr>Space でもう 1&nbsp;度揺れる。</li>
+      <li><code>prefers-reduced-motion: reduce</code> 時は<wbr>傾けず、光を<wbr>載せた<wbr>静止した<wbr>カードとして<wbr>表示。</li>
+      <li>装飾ビジュアル要素は <code>aria-hidden</code>。本文（タイトル / dl）は<wbr>通常の<wbr>セマンティクス。</li>
     </ul>
   </section>
 
@@ -268,7 +285,7 @@
 
 <footer>
   <span>© 2026 ANIMATION DESIGN STUDY</span>
-  <a href="../">← INDEX</a>
+  <a href="https://torifo.github.io/animation-camera-dive/">次の習作：カメラ遷移<span aria-hidden="true"> →</span></a>
 </footer>
 
 <script src="./script.js"></script>

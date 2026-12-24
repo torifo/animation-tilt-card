@@ -1,8 +1,10 @@
 # D·Ho · 3D ティルトカード
 
-> マウス位置に応じてカードが 3D で傾き、表面のホログラム反射（conic gradient）と光帯（linear gradient）が滑らかに移動する。架空のソロデザインスタジオ **Studio HALO** の作品キュレーションサイトとして組み込んだ実用デモ。
+> カーソルや指で触れた側へカードが 3D で傾き、絵の表面のホログラム反射（conic gradient）と光帯（linear gradient）が滑らかに流れる。架空のソロデザインスタジオ **Studio HALO** の作品キュレーションサイトとして組み込んだ実用デモ。
 
 **Live demo**: https://torifo.github.io/animation-tilt-card/
+
+![動きの見本](./preview.gif)
 
 ## 概要
 
@@ -33,38 +35,54 @@ Restart the agent; it is matched automatically by the skill's `description` (ski
 
 ## 仕組み
 
-各 `[data-tilt]` カードの上で `pointermove` を拾い、カード中心からのオフセット (-1..1) を計算。それを `rotateX` / `rotateY` の目標値とし、`requestAnimationFrame` で `cur += (target - cur) * ease` の指数アプローチで滑らかに追従する。
+各 `[data-tilt]` の上で Pointer Events を拾い、カード中心からのずれ (-1..1) を目標値にする。カーソルも指も同じ処理を通る。`touch-action: pan-y pinch-zoom` で受け取るのは横のなぞりだけなので、縦に流し始めると `pointercancel` が来て元の向きへ戻る。カードの位置を測るのは触れた瞬間の 1 度だけ。
 
-カード表面の 2 つのレイヤーが傾きに同期して動く：
+目標値へは `requestAnimationFrame` の中で ease 補間を 2 段重ねて近づける（動き出しと止まり際がなめらかになる）。係数は経過時間から出すので、120Hz の画面でも速さは変わらない。値が落ち着いたら、触れたままでも描くのを止める。
 
-- **`[data-tilt-gloss]`** — `conic-gradient` で 6 色のホログラム。中心 (`--gx` / `--gy`) と開始角 (`--gloss-angle`) を tilt 量に応じて移動。`mix-blend-mode: overlay`
-- **`[data-tilt-shine]`** — 細い `linear-gradient` の光帯。`background-position` を tilt の逆方向に動かして「光源が固定されている」感を出す。`mix-blend-mode: screen`
+`.tc-inner` の `transform`（`rotateX` / `rotateY` / `scale`）のほかに、カードへ 3 つの値を書き出す：
 
-カーソルが離れると目標値が 0 に戻り、ease で復帰する。完全に静止した時点で `transform: ''` を消して GPU 合成も外す。
+- **`--tilt-x` / `--tilt-y`** — 横と縦の傾き（-1..1、右と下がプラス）
+- **`--tilt-on`** — 触れている度合い（0..1）
+
+絵の表面の 2 つの層は、この値を見て CSS だけで動く：
+
+- **`.tc-gloss`** — `conic-gradient` で 6 色のホログラム。芯が触れた所へ付いてくる。`mix-blend-mode: overlay`
+- **`.tc-shine`** — 細い `linear-gradient` の光帯。傾きと逆の方向へ流して「光源が固定されている」感を出す。置いてあるときも右端に薄く残る
+
+どちらも絵の倍の大きさに敷いて `translate` で動かすだけなので、描き直しが起きない。
+
+初めて画面に入ったとき・指で軽く押したとき・Tab で選んだとき・Enter か Space を押したときは、左 → 右 → 元の向きへ 1 度だけ揺れて見せる。完全に静止したら `transform` と `will-change` を外し、GPU 合成も終える。
 
 ## 組み込み手順
 
 ### 1. 2 ファイルをコピー
 
-`style.css` の `/* ─── COMPONENT ─── */` ブロック（`.tilt-card` / `.tc-*` / `.halo*`）と、`script.js` の IIFE 全体を移植先へ。外部依存ゼロ。
+`style.css` の `/* ─── COMPONENT ─── */` から `/* ─── END COMPONENT ─── */` まで（`.tilt-card` / `.tc-*` / `.v-*` / `.halo` / `.hl-*` / `.cta`）と、`script.js` の IIFE 全体を移植先へ。外部依存ゼロ。頁側に `--ink` `--paper` `--hi` などの変数があればその色を使い、無ければ添えてある値で動く。
 
 ### 2. マークアップ
 
 ```html
-<article class="tilt-card" data-tilt>
+<article class="tilt-card" data-tilt tabindex="0" aria-labelledby="work-03">
   <div class="tc-inner">
-    <div class="tc-vis"> <!-- 上半分のビジュアル --> </div>
+    <div class="tc-vis" aria-hidden="true">
+      <!-- 上半分のビジュアル。直下の div は背景の層として全面に敷かれる -->
+      <div class="v-stamp">VOL · IV</div>       <!-- 左上の判（任意） -->
+      <div class="v-mark">TIDE</div>            <!-- 中央の題 -->
+      <div class="v-mark-sub">/ identity</div>  <!-- 下の添え書き（任意） -->
+      <div class="tc-gloss"></div>              <!-- ホログラム -->
+      <div class="tc-shine"></div>              <!-- 光帯 -->
+    </div>
     <div class="tc-meta">
       <span class="tc-no">WORK · 03</span>
-      <h3 class="tc-title">Tide <em>identity</em></h3>
+      <h3 class="tc-title" id="work-03">Tide <em>identity</em></h3>
       <dl class="tc-spec"> <!-- メタ情報 --> </dl>
     </div>
     <span class="tc-edition">EDITION · 03 / 24</span>
-    <div class="tc-gloss" data-tilt-gloss aria-hidden="true"></div>
-    <div class="tc-shine" data-tilt-shine aria-hidden="true"></div>
   </div>
 </article>
 ```
+
+カードに行き先があるときは、題の中を `<a>` にして、カードの `tabindex` は外す（リンクを選んだときに同じ動きが出る）。
 
 ## カスタマイズ可能な属性
 
@@ -72,7 +90,7 @@ Restart the agent; it is matched automatically by the skill's `description` (ski
 |---|---|---|---|
 | `data-tilt-max` | 最大傾き角（°） | `14` | 0–40 |
 | `data-tilt-perspective` | 奥行き（px） | `900` | 200–3000 |
-| `data-tilt-scale` | hover 時のスケール倍率 | `1.04` | 1–1.2 |
+| `data-tilt-scale` | 触れている間のスケール倍率 | `1.04` | 1–1.2 |
 | `data-tilt-ease` | 追従の ease 係数（大きいほどスナップ） | `0.14` | 0.04–0.5 |
 
 ### よくある調整例
@@ -86,22 +104,29 @@ Restart the agent; it is matched automatically by the skill's `description` (ski
 
 <!-- 奥行きを強める -->
 <article class="tilt-card" data-tilt data-tilt-perspective="600"></article>
+
+<!-- ボタンなど小さな部品は、傾きを大きく・奥行きを浅く -->
+<button type="button" data-tilt data-tilt-max="24" data-tilt-perspective="260">INQUIRE</button>
 ```
 
 ## アクセシビリティ
 
-- `prefers-reduced-motion: reduce` 時はスクリプトを起動せず、CSS 側でも `transform: none` で静的なカードとして表示。
-- `pointer: coarse`（タッチ端末）でも自動的に無効化（誤動作防止）。
+- 指では横になぞると傾き、離すと戻る。軽く押すと 1 度揺れる。縦のスクロールと、指で広げる拡大は妨げない。
+- Tab でカードを選ぶと 1 度揺れ、← → で左右へ傾き、Enter・Space でもう 1 度揺れる。↑ ↓ は頁を流すために空けてある。
+- `prefers-reduced-motion: reduce` 時は傾けず、光の帯を載せた静止したカードとして表示。ロゴの輪も回さない。
+- JavaScript が動かないときも、文字と絵はすべて読める。
 - 装飾ビジュアル要素は `aria-hidden`。本文（タイトル / dl）は通常のセマンティクス（h3 / dl）。
 
 ## 制約 / 既知の挙動
 
-- カードの境界をまたぐ pointer 移動が頻発する環境（並べた grid）では、enter/leave が短時間に切り替わる。ease 補間で見た目は滑らかだが、CPU 負荷が増える場合は `--tilt-ease` を上げてフレーム回数を減らす。
-- 完全に静止すると `transform: ''` でクリアし、GPU 合成も外している（メモリ節約）。
-- `pointer: fine` 判定は初期化時のみ。途中でデバイス入力が変わる SLI/dock 環境では再読込が必要。
+- 横のなぞりを傾きに使うので、横に流す一覧（カルーセル）の中に置くと、カードの上からは一覧を流せない。
+- 光の 2 枚は `.tc-vis` の中に置く（ボタンなら `.tc-shine` だけを入れる）。絵の倍の大きさなので、置く先には `overflow: clip` が要る。
+- ホログラムは `overlay` で重ねるので、真っ黒・真っ白の絵には出ない。
+- `data-tilt-*` は読み込み時に 1 度だけ読む。あとから足したカードや書き換えた値は、読み込み直すまで効かない。
 
 ## 変更履歴
 
+- **v0.2** — 指とキーボードに対応し、初めて画面に入ったときに 1 度だけ自分で揺れて見せるようにした。光の 2 枚を絵の中へ移して `translate` で流す形に変更（`data-tilt-gloss` / `data-tilt-shine` は廃止）。絵の題が切れる・EDITION の札と重なる不具合を修正。
 - **v0.1** — 初版。6 作品の作風別 CSS visual、conic gradient gloss + linear shine、pointermove → ease 補間。
 
 ## ライセンス
